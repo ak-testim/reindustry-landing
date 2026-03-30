@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reindustry — Белые пятна на пути клиента</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fdfcfa;
+            --bg-alt: #f6f3ee;
+            --bg-dark: #111318;
+            --bg-dark-card: rgba(255,255,255,0.04);
+            --text: #1c1e24;
+            --text-70: #44474f;
+            --text-40: #8b8e96;
+            --text-15: #cdced2;
+            --border: #e8e6e1;
+            --accent: #d94f1e;
+            --accent-h: #c2441a;
+            --accent-glow: rgba(217,79,30,0.10);
+            --accent-soft: rgba(217,79,30,0.05);
+            --white: #ffffff;
+            --serif: 'Instrument Serif', Georgia, serif;
+            --sans: 'Space Grotesk', system-ui, sans-serif;
+            --max: 1080px;
+            --gap: 120px;
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--sans);
+            color: var(--text);
+            background: var(--bg);
+            font-size: 17px;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        .w { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+        /* anim */
+        .a { opacity:0; transform:translateY(20px); transition: opacity .55s ease, transform .55s ease; }
+        .a.v { opacity:1; transform:translateY(0); }
+        .a1{transition-delay:.06s} .a2{transition-delay:.12s} .a3{transition-delay:.18s}
+        .a4{transition-delay:.24s} .a5{transition-delay:.30s} .a6{transition-delay:.36s}
+
+        /* nav */
+        nav { position:fixed; top:0; left:0; right:0; z-index:90; background:rgba(253,252,250,.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+        nav .w { display:flex; justify-content:space-between; align-items:center; height:60px; }
+        .brand { font-family:var(--serif); font-size:23px; color:var(--text); text-decoration:none; }
+        .brand i { font-style:italic; color:var(--accent); }
+        .nav-btn { padding:9px 20px; background:var(--text); color:var(--white); text-decoration:none; border-radius:7px; font-weight:600; font-size:13px; transition:background .2s,transform .2s; }
+        .nav-btn:hover { background:var(--text-70); transform:translateY(-1px); }
+
+        /* hero */
+        .hero { padding:152px 0 var(--gap); position:relative; }
+        .hero::after { content:''; position:absolute; top:-100px; right:-150px; width:500px; height:500px; background:radial-gradient(circle,var(--accent-soft),transparent 70%); pointer-events:none; }
+        .tag { display:inline-block; padding:6px 14px; background:var(--accent-glow); color:var(--accent); font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; border-radius:20px; margin-bottom:20px; }
+        .hero h1 { font-family:var(--serif); font-size:clamp(36px,5vw,64px); line-height:1.1; letter-spacing:-.5px; max-width:720px; margin-bottom:20px; font-weight:400; }
+        .hero h1 em { font-style:italic; color:var(--accent); }
+        .hero-p { font-size:18px; color:var(--text-40); max-width:520px; margin-bottom:40px; line-height:1.65; }
+        .btn { display:inline-block; padding:15px 30px; background:var(--accent); color:var(--white); text-decoration:none; border-radius:9px; font-weight:700; font-size:15px; transition:background .2s,transform .2s,box-shadow .2s; box-shadow:0 4px 18px rgba(217,79,30,.18); }
+        .btn:hover { background:var(--accent-h); transform:translateY(-2px); box-shadow:0 8px 28px rgba(217,79,30,.25); }
+        .btn-o { display:inline-block; padding:15px 30px; color:var(--text); text-decoration:none; border-radius:9px; font-weight:600; font-size:15px; border:1.5px solid var(--border); transition:border-color .2s,transform .2s; margin-left:10px; }
+        .btn-o:hover { border-color:var(--accent); transform:translateY(-2px); }
+
+        /* sections */
+        section { padding:var(--gap) 0; }
+        .lab { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:2.5px; color:var(--accent); margin-bottom:12px; }
+        .st { font-family:var(--serif); font-size:clamp(26px,3.4vw,44px); line-height:1.15; max-width:640px; margin-bottom:14px; font-weight:400; }
+        .ss { font-size:17px; color:var(--text-40); max-width:520px; margin-bottom:44px; }
+
+        /* journey visual */
+        .journey { background:var(--bg-dark); color:var(--white); overflow:hidden; }
+        .journey .lab { color:rgba(255,255,255,.4); }
+        .journey .st { color:var(--white); }
+        .jmap { display:flex; flex-direction:column; gap:0; max-width:700px; margin-top:40px; }
+        .jstep { display:grid; grid-template-columns:140px 24px 1fr; gap:0 16px; align-items:start; padding:20px 0; border-bottom:1px solid rgba(255,255,255,.06); }
+        .jstep:last-child { border-bottom:none; }
+        .jstep-label { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:rgba(255,255,255,.35); padding-top:2px; }
+        .jstep-dot { width:10px; height:10px; border-radius:50%; margin-top:6px; }
+        .jstep-dot.empty { background:var(--accent); box-shadow:0 0 12px rgba(217,79,30,.4); }
+        .jstep-dot.ok { background:rgba(255,255,255,.15); }
+        .jstep-text { font-size:15px; line-height:1.6; }
+        .jstep-text.gap { color:rgba(255,255,255,.8); }
+        .jstep-text.gap strong { color:var(--accent); font-weight:600; }
+        .jstep-text.fine { color:rgba(255,255,255,.3); }
+
+        /* solve */
+        .solve-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+        .solve-card { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:28px; transition:transform .3s,box-shadow .3s; }
+        .solve-card:hover { transform:translateY(-3px); box-shadow:0 8px 28px rgba(0,0,0,.04); }
+        .solve-stage { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:var(--accent); margin-bottom:8px; }
+        .solve-card h3 { font-family:var(--serif); font-size:19px; font-weight:400; margin-bottom:8px; }
+        .solve-card p { color:var(--text-40); font-size:15px; }
+
+        /* process */
+        .proc { background:var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+        .proc-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+        .pcard { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:32px; position:relative; overflow:hidden; }
+        .pcard::before { content:attr(data-n); position:absolute; top:-12px; right:12px; font-family:var(--serif); font-size:80px; color:var(--accent-soft); font-weight:400; line-height:1; }
+        .pcard h3 { font-family:var(--serif); font-size:21px; font-weight:400; margin-bottom:8px; position:relative; }
+        .pcard p { color:var(--text-40); font-size:15px; line-height:1.6; position:relative; }
+
+        /* values */
+        .vgrid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+        .vcard { padding:24px 0; border-bottom:1px solid var(--border); }
+        .vcard h3 { font-family:var(--serif); font-size:19px; font-weight:400; margin-bottom:6px; }
+        .vcard p { color:var(--text-40); font-size:15px; }
+
+        /* result */
+        .res { background:var(--bg-alt); border-top:1px solid var(--border); }
+        .res-list { display:flex; flex-direction:column; gap:14px; max-width:640px; }
+        .res-i { display:flex; gap:14px; align-items:start; }
+        .res-dot { flex-shrink:0; width:8px; height:8px; border-radius:50%; background:var(--accent); margin-top:8px; }
+        .res-i p { font-size:17px; color:var(--text-70); }
+
+        /* faq */
+        .flist { display:flex; flex-direction:column; gap:14px; max-width:680px; }
+        .fi { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:24px 28px; }
+        .fi-q { font-family:var(--serif); font-size:19px; margin-bottom:8px; font-weight:400; }
+        .fi-a { color:var(--text-40); font-size:15px; line-height:1.65; }
+
+        /* compare */
+        .cmp { background:var(--bg-dark); color:var(--white); }
+        .cmp .lab { color:rgba(255,255,255,.4); }
+        .cmp .st { color:var(--white); }
+        .cmp-row { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+        .cmp-c { background:var(--bg-dark-card); border:1px solid rgba(255,255,255,.06); border-radius:12px; padding:24px; }
+        .cmp-who { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:rgba(255,255,255,.3); margin-bottom:8px; }
+        .cmp-c h3 { font-family:var(--serif); font-size:18px; font-weight:400; margin-bottom:8px; }
+        .cmp-old { color:rgba(255,255,255,.4); font-size:14px; margin-bottom:12px; line-height:1.6; }
+        .cmp-new { color:var(--accent); font-weight:600; font-size:14px; line-height:1.6; }
+
+        /* price */
+        .pricing { background:var(--bg-alt); border-top:1px solid var(--border); }
+        .pbox { background:var(--white); border:1.5px solid var(--border); border-radius:18px; padding:44px; max-width:500px; box-shadow:0 10px 40px rgba(0,0,0,.03); }
+        .pbox h3 { font-family:var(--serif); font-size:24px; font-weight:400; margin-bottom:4px; }
+        .pbox-desc { color:var(--text-40); margin-bottom:20px; font-size:15px; }
+        .pbox-price { font-family:var(--serif); font-size:40px; color:var(--accent); margin-bottom:4px; }
+        .pbox-per { color:var(--text-40); font-size:13px; margin-bottom:24px; }
+        .pbox-list { list-style:none; margin-bottom:28px; }
+        .pbox-list li { padding:9px 0 9px 22px; position:relative; border-bottom:1px solid var(--border); font-size:14px; color:var(--text-70); }
+        .pbox-list li:last-child { border-bottom:none; }
+        .pbox-list li::before { content:'+'; position:absolute; left:0; color:var(--accent); font-weight:700; }
+        .pbox-note { color:var(--text-40); font-size:13px; margin-top:14px; font-style:italic; }
+
+        /* final cta */
+        .fcta { text-align:center; padding:var(--gap) 0; position:relative; }
+        .fcta::before { content:''; position:absolute; top:50%; left:50%; width:450px; height:450px; background:radial-gradient(circle,var(--accent-soft),transparent 70%); transform:translate(-50%,-50%); pointer-events:none; }
+        .fcta .st { margin:0 auto 10px; text-align:center; }
+        .fcta .ss { margin:0 auto 36px; text-align:center; }
+
+        footer { background:var(--bg-dark); color:rgba(255,255,255,.35); padding:32px 0; text-align:center; font-size:13px; }
+
+        @media(max-width:768px) {
+            :root { --gap:72px; }
+            body { font-size:16px; }
+            .solve-row,.vgrid { grid-template-columns:1fr; }
+            .proc-steps,.cmp-row { grid-template-columns:1fr; }
+            .jstep { grid-template-columns:100px 20px 1fr; }
+            .btn-o { margin-left:0; margin-top:10px; display:block; text-align:center; }
+            .btn { display:block; text-align:center; }
+            .pbox { padding:28px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="w">
+        <a href="#" class="brand">Re<i>Industry</i></a>
+        <a href="#contact" class="nav-btn">Найти белые пятна</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="w">
+        <div class="tag a">Путь клиента</div>
+        <h1 class="a a1">На пути вашего клиента есть <em>белые пятна.</em> Из-за них вы теряете сделки.</h1>
+        <p class="hero-p a a2">Клиент узнал о вас, заинтересовался, начал сравнивать — и&nbsp;пропал. Не потому что продукт плохой. А потому что в нужный момент не оказалось нужного материала.</p>
+        <div class="a a3">
+            <a href="#contact" class="btn">Найти свои белые пятна</a>
+            <a href="#journey" class="btn-o">Посмотреть пример</a>
+        </div>
+    </div>
+</section>
+
+<!-- JOURNEY MAP -->
+<section class="journey" id="journey">
+    <div class="w">
+        <p class="lab a">Путь клиента</p>
+        <h2 class="st a">Вот как выглядит типичный путь. Узнаёте?</h2>
+        <div class="jmap">
+            <div class="jstep a a1">
+                <div class="jstep-label">Узнал о вас</div>
+                <div class="jstep-dot empty"></div>
+                <div class="jstep-text gap"><strong>Пусто.</strong> На сайте текст, который никто не понимает. Клиент уходит через 10 секунд.</div>
+            </div>
+            <div class="jstep a a2">
+                <div class="jstep-label">Заинтересовался</div>
+                <div class="jstep-dot empty"></div>
+                <div class="jstep-text gap"><strong>Пусто.</strong> Нет материала, который покажет экспертизу. Интерес затухает.</div>
+            </div>
+            <div class="jstep a a3">
+                <div class="jstep-label">Сравнивает</div>
+                <div class="jstep-dot empty"></div>
+                <div class="jstep-text gap"><strong>Пусто.</strong> Конкурент прислал кейс. Вы — устный рассказ продажника.</div>
+            </div>
+            <div class="jstep a a4">
+                <div class="jstep-label">Убеждает CEO</div>
+                <div class="jstep-dot empty"></div>
+                <div class="jstep-text gap"><strong>Пусто.</strong> Нет документа для ЛПР. Сделка зависает на согласовании.</div>
+            </div>
+            <div class="jstep a a5">
+                <div class="jstep-label">Готов купить</div>
+                <div class="jstep-dot ok"></div>
+                <div class="jstep-text fine">Есть старая презентация. Лучше, чем ничего.</div>
+            </div>
+            <div class="jstep a a6">
+                <div class="jstep-label">Рекомендует</div>
+                <div class="jstep-dot empty"></div>
+                <div class="jstep-text gap"><strong>Пусто.</strong> Нечем поделиться. Сарафан не работает.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SOLVE -->
+<section class="solve" id="solve">
+    <div class="w">
+        <p class="lab a">Закрываем пятна</p>
+        <h2 class="st a">Каждый этап — свой контент. Каждый материал — под задачу.</h2>
+        <p class="ss a">Не абстрактные статьи. Конкретный материал, который работает на конкретном этапе пути клиента.</p>
+        <div class="solve-row">
+            <div class="solve-card a a1">
+                <div class="solve-stage">Осведомлённость</div>
+                <h3>Экспертная статья</h3>
+                <p>Для отраслевых площадок и медиа. Чтобы вас начали узнавать в нише и приходили уже с интересом.</p>
+            </div>
+            <div class="solve-card a a2">
+                <div class="solve-stage">Интерес</div>
+                <h3>Описание продукта</h3>
+                <p>Понятным языком, с фокусом на ценность. Работает без вас в комнате — клиент читает и понимает.</p>
+            </div>
+            <div class="solve-card a a3">
+                <div class="solve-stage">Сравнение</div>
+                <h3>Разбор отличий</h3>
+                <p>Честный анализ: чем ваш подход отличается от конкурентов. Вызывает доверие, а не раздражение.</p>
+            </div>
+            <div class="solve-card a a4">
+                <div class="solve-stage">Решение</div>
+                <h3>Материал для CEO</h3>
+                <p>Суть, выгода, цифры — на одной странице. То, что ваш контакт перешлёт руководству.</p>
+            </div>
+            <div class="solve-card a a5">
+                <div class="solve-stage">Доказательство</div>
+                <h3>Кейс внедрения</h3>
+                <p>С цифрами, цитатами, результатами. Инструмент, который продажник отправляет вместо тысячи слов.</p>
+            </div>
+            <div class="solve-card a a6">
+                <div class="solve-stage">Рекомендация</div>
+                <h3>История успеха</h3>
+                <p>Материал, которым клиент захочет поделиться. Превращает покупателя в амбассадора.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section class="proc">
+    <div class="w">
+        <p class="lab a">Как это работает</p>
+        <h2 class="st a">Три шага: от карты до результата</h2>
+        <p class="ss a">Минимум вашего времени. Максимум нашего погружения.</p>
+        <div class="proc-steps">
+            <div class="pcard a a1" data-n="1">
+                <h3>Карта пути клиента</h3>
+                <p>Созвон на 60 минут. Проходим весь путь вашего клиента. На каждом этапе: что есть? Чего не хватает? Где человек теряется? Результат — карта с белыми пятнами и приоритетами.</p>
+            </div>
+            <div class="pcard a a2" data-n="2">
+                <h3>Закрываем главное</h3>
+                <p>Берём 3 самых критичных пробела. Интервью с вашими экспертами, сбор данных, написание, согласование. Каждый материал привязан к конкретному этапу.</p>
+            </div>
+            <div class="pcard a a3" data-n="3">
+                <h3>Возвращаемся к карте</h3>
+                <p>Через полгода смотрим: что изменилось? Какие пятна закрыли? Какие стали важнее? Переходим к следующим.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VALUES -->
+<section class="vals">
+    <div class="w">
+        <p class="lab a">Что вы получите</p>
+        <h2 class="st a">Не статьи. Систему коммуникации продукта.</h2>
+        <div class="vgrid">
+            <div class="vcard a a1">
+                <h3>Карта белых пятен</h3>
+                <p>Впервые увидите, где именно теряете клиентов. Даже если не продолжим работать — карта останется у вас.</p>
+            </div>
+            <div class="vcard a a2">
+                <h3>Контент под каждую дыру</h3>
+                <p>Не абстрактные тексты, а решение конкретной проблемы на конкретном этапе пути клиента.</p>
+            </div>
+            <div class="vcard a a3">
+                <h3>Аргумент внутри компании</h3>
+                <p>Карта помогает объяснить руководству или команде, зачем нужен контент и какой именно. Не «я так чувствую», а «вот дыра, вот потери».</p>
+            </div>
+            <div class="vcard a a4">
+                <h3>Система, а не разовая акция</h3>
+                <p>Закрыли 3 пятна — видны следующие. Понятно, что делать дальше, и каждый шаг обоснован.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- RESULT -->
+<section class="res">
+    <div class="w">
+        <p class="lab a">К чему вы придёте</p>
+        <h2 class="st a">На каждом этапе пути — нужный материал</h2>
+        <div class="res-list">
+            <div class="res-i a a1"><div class="res-dot"></div><p>Клиенты, партнёры и рынок понимают, что вы делаете и почему это ценно</p></div>
+            <div class="res-i a a2"><div class="res-dot"></div><p>Продажники не объясняют с нуля — у них есть материал на каждый случай</p></div>
+            <div class="res-i a a3"><div class="res-dot"></div><p>Сделки ускоряются — клиент приходит «подготовленным»</p></div>
+            <div class="res-i a a4"><div class="res-dot"></div><p>Вы видите свой бизнес системно и точно знаете, где усилить коммуникацию</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faqs">
+    <div class="w">
+        <p class="lab a">Сомнения</p>
+        <h2 class="st a">Три вопроса, которые вы зададите</h2>
+        <div class="flist">
+            <div class="fi a a1">
+                <div class="fi-q">«Наш продукт слишком сложный»</div>
+                <div class="fi-a">Мы пишем о промышленной автоматизации, ERP-системах, логистических платформах. Разбираться в сложном — наша работа. Редакция Reindustry — портфолио.</div>
+            </div>
+            <div class="fi a a2">
+                <div class="fi-q">«Мы не мыслим категорией customer journey»</div>
+                <div class="fi-a">И не нужно. Мы зададим правильные вопросы. Вы расскажете, как продаёте — мы превратим это в карту. Никакой теории, только практика.</div>
+            </div>
+            <div class="fi a a3">
+                <div class="fi-q">«Не уверены, что это нужно прямо сейчас»</div>
+                <div class="fi-a">Начните с карты. Она ни к чему не обязывает. Вы увидите белые пятна — и сами решите, стоит ли их закрывать.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPARE -->
+<section class="cmp">
+    <div class="w">
+        <p class="lab a">Почему мы</p>
+        <h2 class="st a">Агентство продаёт статьи. Мы продаём систему.</h2>
+        <div class="cmp-row">
+            <div class="cmp-c a a1">
+                <p class="cmp-who">Агентство</p>
+                <h3>Продаёт форматы</h3>
+                <p class="cmp-old">«Закажите кейс, закажите статью». Без понимания, зачем и где это будет работать.</p>
+                <p class="cmp-new">Мы начинаем с карты пути → контент привязан к задаче.</p>
+            </div>
+            <div class="cmp-c a a2">
+                <p class="cmp-who">Копирайтер</p>
+                <h3>Ждёт ТЗ</h3>
+                <p class="cmp-old">Пишет по шаблону. Не знает ни продукт, ни клиента, ни путь.</p>
+                <p class="cmp-new">Мы сами находим что нужно через погружение в продукт.</p>
+            </div>
+            <div class="cmp-c a a3">
+                <p class="cmp-who">Маркетолог</p>
+                <h3>Видит свой кусок</h3>
+                <p class="cmp-old">Маркетинг — верх воронки, продажи — середину. Между ними — пустота.</p>
+                <p class="cmp-new">Мы видим путь целиком — от первого касания до рекомендации.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICE -->
+<section class="pricing" id="pricing">
+    <div class="w">
+        <p class="lab a">Тариф</p>
+        <h2 class="st a">Карта + контент. Всё включено.</h2>
+        <div class="pbox a a1">
+            <h3>3 материала за 6 месяцев</h3>
+            <p class="pbox-desc">Карта пути клиента + контент под главные белые пятна</p>
+            <div class="pbox-price">от 300 000 &#8381;</div>
+            <p class="pbox-per">~120 000 &#8381; за материал</p>
+            <ul class="pbox-list">
+                <li>Карта пути клиента с белыми пятнами и приоритетами</li>
+                <li>3 материала под самые критичные пробелы</li>
+                <li>Интервью с экспертами, сбор данных</li>
+                <li>Написание, редактура, согласование</li>
+            </ul>
+            <a href="#contact" class="btn">Начать с карты</a>
+            <p class="pbox-note">Пакет на 5 материалов и исследования — по запросу.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="fcta" id="contact">
+    <div class="w">
+        <p class="lab a">Начнём?</p>
+        <h2 class="st a">Найдём белые пятна на пути вашего клиента — вы увидите, где теряете деньги</h2>
+        <p class="ss a">Начнём с карты. Без обязательств.</p>
+        <div class="a a1">
+            <a href="mailto:hello@reindustry.ru" class="btn">Записаться на карту</a>
+        </div>
+    </div>
+</section>
+
+<footer><div class="w">&copy; 2026 Reindustry. Закрываем белые пятна на пути клиента.</div></footer>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+    var o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting)i.target.classList.add('v')})},{threshold:.1,rootMargin:'0px 0px -28px 0px'});
+    document.querySelectorAll('.a').forEach(function(el){o.observe(el)});
+});
+</script>
+
+</body>
+</html>
